@@ -436,7 +436,7 @@ export default function Canvas() {
                           {frame.content_type}
                         </span>
                         <span className="text-pc-text-muted">
-                          {new Date(frame.timestamp).toLocaleTimeString()}
+                          {new Date(frame.timestamp).toLocaleTimeString("zh-CN")}
                         </span>
                       </div>
                       <div className="truncate mt-0.5 text-[0.65rem] text-pc-text-muted">

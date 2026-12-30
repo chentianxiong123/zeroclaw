@@ -196,7 +196,7 @@ export default function Pairing() {
                       {device.device_type || t('pairing.unknown')}
                     </td>
                     <td className="px-5 py-3 text-xs text-pc-text-muted">
-                      {new Date(device.paired_at).toLocaleDateString()}
+                      {new Date(device.paired_at).toLocaleDateString("zh-CN")}
                     </td>
                     <td className="px-5 py-3 text-xs text-pc-text-muted">
                       {new Date(device.last_seen).toLocaleString()}

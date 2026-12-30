@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { zhOverrides } from './i18n.zh';
 import { getStatus } from './api';
 
 // ---------------------------------------------------------------------------
@@ -10941,8 +10942,13 @@ export function setLocale(locale: Locale): void {
  * Translate a key using the current locale. Returns the key itself if no
  * translation is found.
  */
+function lookup(locale: Locale, key: string): string {
+  const over = locale === 'zh' ? zhOverrides[key] : undefined;
+  return over ?? translations[locale]?.[key] ?? translations.en[key] ?? key;
+}
+
 export function t(key: string): string {
-  return translations[currentLocale]?.[key] ?? translations.en[key] ?? key;
+  return lookup(currentLocale, key);
 }
 
 /**
@@ -10950,7 +10956,7 @@ export function t(key: string): string {
  * raw key.
  */
 export function tLocale(key: string, locale: Locale): string {
-  return translations[locale]?.[key] ?? translations.en[key] ?? key;
+  return lookup(locale, key);
 }
 
 // ---------------------------------------------------------------------------

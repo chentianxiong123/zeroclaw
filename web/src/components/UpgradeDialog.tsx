@@ -268,7 +268,7 @@ export function UpgradeDialog({
   const isNewer = info?.is_newer === true;
   const hasError = info?.error != null && info.error !== '';
   const published =
-    info?.published_at != null ? new Date(info.published_at).toLocaleDateString() : null;
+    info?.published_at != null ? new Date(info.published_at).toLocaleDateString("zh-CN") : null;
 
   const beginUpgrade = async () => {
     setError(null);

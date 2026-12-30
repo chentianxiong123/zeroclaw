@@ -188,13 +188,27 @@ type TabId =
   | "health"
   | "cost";
 
+const COMPONENT_NAMES: Record<string, string> = {
+  gateway: "网关",
+  daemon: "守护进程",
+  scheduler: "调度器",
+  heartbeat: "心跳",
+};
+
+const STATUS_LABELS: Record<string, string> = {
+  ok: "正常",
+  error: "错误",
+  warning: "警告",
+  degraded: "降级",
+};
+
 function formatUptime(seconds: number): string {
   const d = Math.floor(seconds / 86400);
   const h = Math.floor((seconds % 86400) / 3600);
   const m = Math.floor((seconds % 3600) / 60);
-  if (d > 0) return `${d}d ${h}h ${m}m`;
-  if (h > 0) return `${h}h ${m}m`;
-  return `${m}m`;
+  if (d > 0) return `${d} 天 ${h} 小时 ${m} 分`;
+  if (h > 0) return `${h} 小时 ${m} 分`;
+  return `${m} 分`;
 }
 
 function formatUSD(value: number): string {
@@ -341,7 +355,7 @@ function formatLocalDateTime(iso: string): string {
   try {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
-    return d.toLocaleString(undefined, {
+    return d.toLocaleString("zh-CN", {
       year: "numeric",
       month: "short",
       day: "2-digit",
@@ -466,7 +480,7 @@ function OverviewTab({
   const resetsAt = (when: Date, withDate: boolean) =>
     t("dashboard.cost.resets").replace(
       "{time}",
-      when.toLocaleString(undefined, {
+      when.toLocaleString("zh-CN", {
         ...(withDate ? { month: "short", day: "numeric" } : {}),
         hour: "numeric",
         minute: "2-digit",
@@ -796,7 +810,7 @@ function OverviewTab({
             return (
               <div className="space-y-2">
                 {sorted.map(([name, comp]) => {
-                  const display = name;
+                  const display = COMPONENT_NAMES[name] ?? name;
                   const lastErr = comp.last_error ?? null;
                   const lastOk = comp.last_ok ?? null;
                   return (
@@ -830,7 +844,7 @@ function OverviewTab({
                             border: `1px solid ${healthBorder(comp.status)}`,
                           }}
                         >
-                          {comp.status}
+                          {STATUS_LABELS[comp.status] ?? comp.status}
                         </span>
                       </div>
                       {lastErr ? (

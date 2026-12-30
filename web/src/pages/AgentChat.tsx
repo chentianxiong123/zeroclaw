@@ -1323,7 +1323,7 @@ const MessageItem = memo(function MessageItem({
           )}
           {!compact && (
             <p className="text-[10px] mt-1.5 text-pc-text-faint">
-              {msg.timestamp.toLocaleTimeString()}
+              {msg.timestamp.toLocaleTimeString("zh-CN")}
             </p>
           )}
         </div>
